@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Generativa | Presentación interactiva</title>
+<style>
+:root{--bg:#09051b;--panel:#17102f;--ink:#f7f4ff;--muted:#c8c0df;--cyan:#56e6f5;--pink:#d77aff;--violet:#8b70ff}
+*{box-sizing:border-box} html,body{margin:0;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 20%,#32116b 0,transparent 32%),radial-gradient(circle at 85% 75%,#102f59 0,transparent 35%);pointer-events:none}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;padding:clamp(24px,5vw,72px);display:none;overflow:hidden;background:linear-gradient(125deg,rgba(13,8,34,.95),rgba(20,10,48,.88));}
+.slide.active{display:flex;animation:appear .55s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.slide-top{position:absolute;top:24px;left:clamp(24px,5vw,72px);right:clamp(24px,5vw,72px);display:flex;justify-content:space-between;color:#a99bcf;font-size:12px;letter-spacing:2px}
+.slide-content{position:relative;z-index:2;width:min(62%,850px);align-self:center;padding-top:25px}
+.eyebrow{color:var(--cyan);letter-spacing:4px;font-size:12px;font-weight:800}
+h1{font-size:clamp(36px,5vw,68px);line-height:1.03;margin:12px 0;color:#fff;max-width:900px}
+h2{font-size:clamp(18px,2vw,27px);font-weight:500;color:#d7c8ff;margin:0 0 24px}
+.body{font-size:clamp(16px,1.45vw,21px);line-height:1.6;color:#e1dcf0;max-width:900px}
+.insight{margin-top:26px;padding:18px 22px;border-left:3px solid var(--cyan);background:linear-gradient(90deg,rgba(86,230,245,.12),rgba(141,112,255,.08));border-radius:0 14px 14px 0;max-width:850px}
+.insight strong{color:var(--cyan);font-size:13px;text-transform:uppercase;letter-spacing:1.5px} .insight p{margin:8px 0 0;line-height:1.5;color:#eee9ff}
+.speaker{margin-top:16px;color:#cfc6e8;font-size:14px;max-width:850px} .speaker summary{cursor:pointer;color:#d9a7ff;font-weight:700} .speaker p{line-height:1.5}
+.visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(32vw,420px);aspect-ratio:1;display:grid;place-items:center;perspective:900px}
+.ring{position:absolute;border:2px solid rgba(86,230,245,.55);border-radius:50%;box-shadow:0 0 24px #4de6ff55,inset 0 0 24px #a45dff33;transform-style:preserve-3d}
+.ring1{width:78%;height:78%;animation:spin 14s linear infinite} .ring2{width:60%;height:90%;border-color:#d77aff88;transform:rotateX(68deg);animation:spin2 11s linear infinite}
+.core{width:36%;height:36%;display:grid;place-items:center;border-radius:28%;font-size:clamp(35px,5vw,65px);font-weight:900;color:white;background:linear-gradient(145deg,#7a4dff,#16b9d4);box-shadow:0 0 60px #9d68ff99, inset 0 0 25px #ffffff66;transform:rotateX(18deg) rotateY(-22deg);animation:pulse 3s ease-in-out infinite}
+.float{position:absolute;padding:9px 14px;border:1px solid #8beeff66;background:#171335cc;border-radius:10px;color:#aef7ff;font-size:11px;letter-spacing:2px;box-shadow:0 10px 30px #0006;animation:bob 4s ease-in-out infinite}
+.f1{top:14%;right:2%} .f2{bottom:13%;left:0;animation-delay:-2s}
+@keyframes spin{to{transform:rotate(360deg)}} @keyframes spin2{to{transform:rotateX(68deg) rotateZ(-360deg)}} @keyframes pulse{50%{transform:rotateX(28deg) rotateY(18deg) scale(1.08);filter:hue-rotate(25deg)}} @keyframes bob{50%{translate:0 -18px}}
+.controls{position:fixed;z-index:10;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 14px;background:#100b28dd;border:1px solid #ffffff24;border-radius:18px;backdrop-filter:blur(14px)}
+button{border:0;border-radius:10px;padding:10px 15px;background:#29204a;color:white;font-weight:700;cursor:pointer}button:hover{background:#5940a0}button.primary{background:linear-gradient(90deg,#7552ee,#168ea8)}
+#counter{min-width:65px;text-align:center;color:#d9d0ef;font-variant-numeric:tabular-nums} .progress{position:fixed;bottom:0;left:0;height:4px;background:linear-gradient(90deg,var(--cyan),var(--pink));width:5%;z-index:12;transition:width .3s}
+.help{position:fixed;top:20px;right:22px;z-index:11;color:#b8acd7;font-size:12px}
+@media(max-width:760px){.slide{padding:65px 24px 95px}.slide-content{width:100%;align-self:flex-start;margin-top:7vh}.visual{width:42vw;right:4%;top:auto;bottom:5%;opacity:.28}.body{font-size:16px}.insight{padding:13px}.help{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style></head>
+<body><main class="deck">
+    <section class="slide active" data-index="0">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>01 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>IA GENERATIVA</h1>
+        <h2>De las instrucciones a la creación de contenido</h2>
+        <p class="body">La inteligencia artificial generativa permite producir texto, imágenes, audio, video y código a partir de instrucciones humanas. Esta presentación desarrolla los contenidos del material base y los acompaña con ejemplos prácticos.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Una idea puede convertirse en texto, imagen, audio o video. La clave está en describir con claridad qué resultado se necesita.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>La inteligencia artificial generativa permite producir texto, imágenes, audio, video y código a partir de instrucciones humanas. Esta presentación desarrolla los contenidos del material base y los acompaña con ejemplos prácticos. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-0">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✦</div>
+        <div class="float f1">PROMPT</div><div class="float f2">TEXTO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="1">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>02 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>¿Qué es la IA generativa?</h1>
+        <h2>Una rama de la IA que crea contenido nuevo</h2>
+        <p class="body">A diferencia de sistemas que solo clasifican, reconocen o predicen categorías, los modelos generativos aprenden patrones presentes en grandes conjuntos de datos y los utilizan para construir resultados nuevos. El contenido puede ser texto, imágenes, música, voz, video o código.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Ejemplo: a partir de la indicación «explica la fotosíntesis para estudiantes de secundaria», un modelo puede elaborar una explicación adaptada al público.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>A diferencia de sistemas que solo clasifican, reconocen o predicen categorías, los modelos generativos aprenden patrones presentes en grandes conjuntos de datos y los utilizan para construir resultados nuevos. El contenido puede ser texto, imágenes, música, voz, video o código. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-1">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">AI</div>
+        <div class="float f1">IDEA</div><div class="float f2">IMAGEN</div>
+      </div>
+    </section>
+    <section class="slide" data-index="2">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>03 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>¿Cómo funciona?</h1>
+        <h2>Datos + entrenamiento + modelo + prompt</h2>
+        <p class="body">Durante el entrenamiento, el modelo ajusta millones o miles de millones de parámetros para aprender relaciones y estructuras. Al recibir un prompt, calcula una secuencia probable de elementos y genera una respuesta. En modelos de imagen o audio, el proceso utiliza representaciones y técnicas específicas para producir el resultado.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>El resultado no surge de una búsqueda literal de una respuesta guardada: se genera a partir de patrones aprendidos. Por eso puede ser útil, pero también puede equivocarse.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Durante el entrenamiento, el modelo ajusta millones o miles de millones de parámetros para aprender relaciones y estructuras. Al recibir un prompt, calcula una secuencia probable de elementos y genera una respuesta. En modelos de imagen o audio, el proceso utiliza representaciones y técnicas específicas para producir el resultado. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-2">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✧</div>
+        <div class="float f1">CREAR</div><div class="float f2">AUDIO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="3">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>04 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Del prompt al resultado</h1>
+        <h2>La calidad de la instrucción influye en la respuesta</h2>
+        <p class="body">Un prompt efectivo define el objetivo, el contexto, el público, el formato y las restricciones. Conviene indicar qué debe incluir el resultado y qué debe evitar. Después se revisa la respuesta y se realizan nuevas instrucciones para mejorarla.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Plantilla: Actúa como [rol]. Necesito [tarea] para [público]. Considera [contexto]. Entrega en formato [formato] y utiliza tono [tono].</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Un prompt efectivo define el objetivo, el contexto, el público, el formato y las restricciones. Conviene indicar qué debe incluir el resultado y qué debe evitar. Después se revisa la respuesta y se realizan nuevas instrucciones para mejorarla. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-3">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">◎</div>
+        <div class="float f1">DATOS</div><div class="float f2">VIDEO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="4">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>05 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Generación de texto</h1>
+        <h2>Redactar, resumir, corregir y crear ideas</h2>
+        <p class="body">Los generadores de texto ayudan a producir borradores, correos, anuncios, publicaciones, esquemas, resúmenes y propuestas. También permiten reescribir un contenido con otro tono, adaptar la complejidad y generar ideas iniciales. El usuario debe verificar hechos, referencias y coherencia.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>En educación puede apoyar la elaboración de guías y preguntas; en una empresa, descripciones de productos y comunicaciones; en investigación, esquemas y síntesis preliminares.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Los generadores de texto ayudan a producir borradores, correos, anuncios, publicaciones, esquemas, resúmenes y propuestas. También permiten reescribir un contenido con otro tono, adaptar la complejidad y generar ideas iniciales. El usuario debe verificar hechos, referencias y coherencia. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-0">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✦</div>
+        <div class="float f1">PROMPT</div><div class="float f2">TEXTO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="5">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>06 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Herramientas para texto</h1>
+        <h2>Canva Texto Mágico · Saga AI · Smodin</h2>
+        <p class="body">Canva Texto Mágico integra asistencia de escritura en un entorno de diseño. Saga AI se orienta a escritura, notas y documentos. Smodin ofrece funciones de generación y transformación de contenido. La elección depende de la tarea, las funciones disponibles y las condiciones de uso de cada servicio.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>No existe una herramienta universalmente mejor: compara calidad en español, facilidad de uso, límites, privacidad, costo y posibilidad de exportar el trabajo.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Canva Texto Mágico integra asistencia de escritura en un entorno de diseño. Saga AI se orienta a escritura, notas y documentos. Smodin ofrece funciones de generación y transformación de contenido. La elección depende de la tarea, las funciones disponibles y las condiciones de uso de cada servicio. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-1">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">AI</div>
+        <div class="float f1">IDEA</div><div class="float f2">IMAGEN</div>
+      </div>
+    </section>
+    <section class="slide" data-index="6">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>07 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Prompt de texto: ejemplo aplicado</h1>
+        <h2>Promoción de un negocio de ropa en Juliaca</h2>
+        <p class="body">Solicitud: «Escribe un texto breve y profesional para promocionar un negocio de ropa en Juliaca, con tono cercano y llamado a la acción». Se puede mejorar añadiendo público objetivo, tipo de prendas, diferenciador, canal de publicación y extensión.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Versión más precisa: «Redacta una publicación de 70 palabras para Instagram dirigida a jóvenes de Juliaca. Promociona ropa urbana de temporada, usa tono cercano, incluye una invitación a visitar la tienda y no inventes precios ni descuentos».</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Solicitud: «Escribe un texto breve y profesional para promocionar un negocio de ropa en Juliaca, con tono cercano y llamado a la acción». Se puede mejorar añadiendo público objetivo, tipo de prendas, diferenciador, canal de publicación y extensión. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-2">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✧</div>
+        <div class="float f1">CREAR</div><div class="float f2">AUDIO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="7">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>08 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Creación de imágenes y diseño</h1>
+        <h2>De una descripción escrita a una pieza visual</h2>
+        <p class="body">Los modelos de generación visual interpretan instrucciones para producir imágenes, ilustraciones y conceptos gráficos. Son útiles para explorar estilos, crear recursos para redes sociales, visualizar ideas y desarrollar borradores. Para logotipos, marcas y piezas institucionales se requiere revisión de legibilidad, originalidad y derechos de uso.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Un buen prompt visual especifica sujeto, entorno, estilo, composición, iluminación, paleta de colores, relación de aspecto y elementos que deben excluirse.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Los modelos de generación visual interpretan instrucciones para producir imágenes, ilustraciones y conceptos gráficos. Son útiles para explorar estilos, crear recursos para redes sociales, visualizar ideas y desarrollar borradores. Para logotipos, marcas y piezas institucionales se requiere revisión de legibilidad, originalidad y derechos de uso. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-3">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">◎</div>
+        <div class="float f1">DATOS</div><div class="float f2">VIDEO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="8">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>09 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Herramientas de imagen</h1>
+        <h2>Canva · Adobe Firefly · Picsart · Piktochart</h2>
+        <p class="body">Canva combina generación con plantillas y edición. Adobe Firefly se orienta a la creación y edición visual. Picsart facilita contenidos gráficos para redes. Piktochart está enfocado en infografías y comunicación visual. Sus funciones concretas pueden variar según el plan y la región.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Para publicaciones rápidas: Canva. Para explorar arte y edición: Firefly. Para piezas sociales: Picsart. Para infografías y reportes: Piktochart.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Canva combina generación con plantillas y edición. Adobe Firefly se orienta a la creación y edición visual. Picsart facilita contenidos gráficos para redes. Piktochart está enfocado en infografías y comunicación visual. Sus funciones concretas pueden variar según el plan y la región. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-0">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✦</div>
+        <div class="float f1">PROMPT</div><div class="float f2">TEXTO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="9">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>10 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Prompt visual: ejemplo aplicado</h1>
+        <h2>Una tienda de ropa en Juliaca</h2>
+        <p class="body">Prompt: «Crea una imagen moderna de una tienda de ropa en Juliaca, con estilo limpio, colores vivos y ambiente profesional». Puede precisarse si se desea una fotografía realista, una ilustración, una vista interior o una composición publicitaria.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Añade: «formato horizontal 16:9, iluminación natural, composición ordenada, espacio libre para colocar un título; sin texto ni marcas de agua». Revisa manos, letras, objetos y detalles antes de publicar.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Prompt: «Crea una imagen moderna de una tienda de ropa en Juliaca, con estilo limpio, colores vivos y ambiente profesional». Puede precisarse si se desea una fotografía realista, una ilustración, una vista interior o una composición publicitaria. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-1">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">AI</div>
+        <div class="float f1">IDEA</div><div class="float f2">IMAGEN</div>
+      </div>
+    </section>
+    <section class="slide" data-index="10">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>11 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Video generado con IA</h1>
+        <h2>Guiones, escenas, avatares y subtítulos</h2>
+        <p class="body">Las herramientas de video pueden convertir instrucciones o guiones en secuencias audiovisuales, incorporar narración, subtítulos, música y avatares. Son útiles para prototipos, material educativo y contenido promocional. El resultado suele requerir edición para corregir continuidad, pronunciación, ritmo y adecuación del mensaje.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Canva e InVideo AI pueden apoyar la creación de videos; HeyGen facilita avatares y presentadores virtuales; VEED integra edición, subtítulos y recursos de video.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Las herramientas de video pueden convertir instrucciones o guiones en secuencias audiovisuales, incorporar narración, subtítulos, música y avatares. Son útiles para prototipos, material educativo y contenido promocional. El resultado suele requerir edición para corregir continuidad, pronunciación, ritmo y adecuación del mensaje. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-2">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✧</div>
+        <div class="float f1">CREAR</div><div class="float f2">AUDIO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="11">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>12 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Audio y voz con IA</h1>
+        <h2>Voces sintéticas, limpieza y música</h2>
+        <p class="body">La IA puede sintetizar voz, mejorar grabaciones, separar componentes de audio y generar música. ElevenLabs se asocia con generación de voz; Adobe Podcast con mejora de voz; Moises con separación de pistas y práctica musical; Suno, Udio y Stable Audio con generación musical o sonora.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Antes de clonar o sintetizar una voz, obtén consentimiento cuando corresponda. Revisa licencias, atribución, derechos de autor y reglas de publicación.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>La IA puede sintetizar voz, mejorar grabaciones, separar componentes de audio y generar música. ElevenLabs se asocia con generación de voz; Adobe Podcast con mejora de voz; Moises con separación de pistas y práctica musical; Suno, Udio y Stable Audio con generación musical o sonora. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-3">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">◎</div>
+        <div class="float f1">DATOS</div><div class="float f2">VIDEO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="12">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>13 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>¿Qué herramienta elegir?</h1>
+        <h2>Selecciona según el producto que necesitas</h2>
+        <p class="body">Para redes sociales pueden servir Canva o InVideo AI; para avatares y presentadores, HeyGen; para voz sintética, ElevenLabs; para música generada, Suno, Udio o Stable Audio; para mejorar grabaciones, Adobe Podcast. La elección debe considerar el objetivo y no solo la popularidad.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Prueba la misma tarea en dos herramientas y compara precisión, calidad, facilidad, tiempo, costo, privacidad y condiciones de uso.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Para redes sociales pueden servir Canva o InVideo AI; para avatares y presentadores, HeyGen; para voz sintética, ElevenLabs; para música generada, Suno, Udio o Stable Audio; para mejorar grabaciones, Adobe Podcast. La elección debe considerar el objetivo y no solo la popularidad. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-0">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✦</div>
+        <div class="float f1">PROMPT</div><div class="float f2">TEXTO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="13">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>14 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Aplicaciones en educación, investigación y empresa</h1>
+        <h2>Un asistente para tareas diversas</h2>
+        <p class="body">En educación puede apoyar la preparación de materiales, ejemplos y actividades. En investigación puede ayudar a organizar ideas, resumir documentos proporcionados y proponer estructuras, sin sustituir el análisis ni la validación académica. En empresas puede apoyar atención al cliente, marketing, documentación y prototipado.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Usa la IA como apoyo: el responsable del trabajo conserva la obligación de verificar resultados, citar fuentes consultadas y declarar el uso cuando las normas institucionales lo exijan.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>En educación puede apoyar la preparación de materiales, ejemplos y actividades. En investigación puede ayudar a organizar ideas, resumir documentos proporcionados y proponer estructuras, sin sustituir el análisis ni la validación académica. En empresas puede apoyar atención al cliente, marketing, documentación y prototipado. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-1">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">AI</div>
+        <div class="float f1">IDEA</div><div class="float f2">IMAGEN</div>
+      </div>
+    </section>
+    <section class="slide" data-index="14">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>15 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Ventajas y oportunidades</h1>
+        <h2>Productividad, creatividad y acceso</h2>
+        <p class="body">Puede acelerar tareas repetitivas, ayudar a superar bloqueos creativos, ofrecer distintas versiones de un contenido y facilitar la exploración de ideas. También permite crear prototipos rápidamente y adaptar materiales a diferentes públicos.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>La productividad real depende de la revisión humana: generar más contenido no significa automáticamente producir contenido correcto o de mayor calidad.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Puede acelerar tareas repetitivas, ayudar a superar bloqueos creativos, ofrecer distintas versiones de un contenido y facilitar la exploración de ideas. También permite crear prototipos rápidamente y adaptar materiales a diferentes públicos. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-2">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✧</div>
+        <div class="float f1">CREAR</div><div class="float f2">AUDIO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="15">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>16 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Riesgos y desafíos</h1>
+        <h2>Alucinaciones, sesgos, privacidad y autoría</h2>
+        <p class="body">Los modelos pueden producir afirmaciones falsas con apariencia convincente, reproducir sesgos de sus datos, omitir contexto o generar contenido similar a obras existentes. También existen riesgos al introducir datos personales, información confidencial o material protegido.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>No compartas información sensible sin autorización. Verifica datos y referencias con fuentes confiables. Revisa derechos de uso y evita presentar como real un contenido sintético engañoso.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Los modelos pueden producir afirmaciones falsas con apariencia convincente, reproducir sesgos de sus datos, omitir contexto o generar contenido similar a obras existentes. También existen riesgos al introducir datos personales, información confidencial o material protegido. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-3">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">◎</div>
+        <div class="float f1">DATOS</div><div class="float f2">VIDEO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="16">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>17 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Uso responsable y verificación</h1>
+        <h2>La decisión final sigue siendo humana</h2>
+        <p class="body">Un flujo responsable incluye definir el propósito, seleccionar una herramienta adecuada, evitar datos sensibles, revisar exactitud y sesgos, verificar fuentes, comprobar permisos y comunicar el uso de IA cuando corresponda. En ámbitos académicos, deben respetarse las normas de integridad de la institución.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Lista de revisión: ¿es correcto?, ¿puedo comprobarlo?, ¿respeta la privacidad?, ¿tengo derecho a usarlo?, ¿es transparente?, ¿aporta valor al objetivo?</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Un flujo responsable incluye definir el propósito, seleccionar una herramienta adecuada, evitar datos sensibles, revisar exactitud y sesgos, verificar fuentes, comprobar permisos y comunicar el uso de IA cuando corresponda. En ámbitos académicos, deben respetarse las normas de integridad de la institución. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-0">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✦</div>
+        <div class="float f1">PROMPT</div><div class="float f2">TEXTO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="17">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>18 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Actividad práctica</h1>
+        <h2>Crear un producto con IA y evaluarlo</h2>
+        <p class="body">Elige un caso: una publicación para un negocio, una infografía educativa, un guion de video o una narración breve. Escribe un prompt, genera una primera versión, identifica tres aspectos mejorables y formula una segunda instrucción. Registra herramienta, prompt y cambios.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Criterios: claridad del prompt, pertinencia del resultado, calidad del contenido, verificación, creatividad y uso ético.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>Elige un caso: una publicación para un negocio, una infografía educativa, un guion de video o una narración breve. Escribe un prompt, genera una primera versión, identifica tres aspectos mejorables y formula una segunda instrucción. Registra herramienta, prompt y cambios. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-1">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">AI</div>
+        <div class="float f1">IDEA</div><div class="float f2">IMAGEN</div>
+      </div>
+    </section>
+    <section class="slide" data-index="18">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>19 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Conclusiones</h1>
+        <h2>La IA generativa amplía las posibilidades de creación</h2>
+        <p class="body">La IA generativa transforma instrucciones en contenidos de distintos formatos. Su valor depende de seleccionar bien la herramienta, formular prompts claros y revisar los resultados. La creatividad, el criterio profesional y la responsabilidad humana siguen siendo fundamentales.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Idea final: no se trata de delegar el pensamiento, sino de utilizar la tecnología para pensar, crear y trabajar mejor.</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>La IA generativa transforma instrucciones en contenidos de distintos formatos. Su valor depende de seleccionar bien la herramienta, formular prompts claros y revisar los resultados. La creatividad, el criterio profesional y la responsabilidad humana siguen siendo fundamentales. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-2">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">✧</div>
+        <div class="float f1">CREAR</div><div class="float f2">AUDIO</div>
+      </div>
+    </section>
+    <section class="slide" data-index="19">
+      <div class="slide-top"><span>IA GENERATIVA</span><span>20 / 20</span></div>
+      <div class="orb orb-a"></div><div class="orb orb-b"></div>
+      <div class="slide-content">
+        <p class="eyebrow">PRESENTACIÓN INTERACTIVA</p>
+        <h1>Recursos para profundizar</h1>
+        <h2>Videos y exploración guiada</h2>
+        <p class="body">El material de referencia incluye dos videos de YouTube para profundizar en el funcionamiento de los modelos y las diferencias de la IA generativa con otras ramas de la inteligencia artificial. Los enlaces se conservan como recursos complementarios.</p>
+        <div class="insight"><strong>Ejemplo / idea clave</strong><p>Video 1: https://www.youtube.com/watch?v=CoaSZLHxVL8&amp;t=650s | Video 2: https://www.youtube.com/watch?v=RtT3gJ3VQIk&amp;t=43s</p></div>
+        <details class="speaker"><summary>Ampliación para el expositor</summary><p>El material de referencia incluye dos videos de YouTube para profundizar en el funcionamiento de los modelos y las diferencias de la IA generativa con otras ramas de la inteligencia artificial. Los enlaces se conservan como recursos complementarios. Como complemento, solicite al público que identifique un caso real en el que esta capacidad pueda aportar valor y qué comprobaciones humanas serían necesarias antes de utilizar el resultado.</p></details>
+      </div>
+      <div class="visual visual-3">
+        <div class="ring ring1"></div><div class="ring ring2"></div><div class="core">◎</div>
+        <div class="float f1">DATOS</div><div class="float f2">VIDEO</div>
+      </div>
+    </section></main>
+<div class="help">← → navegar · F pantalla completa · Inicio / Fin</div>
+<div class="controls"><button id="prev" aria-label="Anterior">←</button><span id="counter">01 / 20</span><button id="next" class="primary" aria-label="Siguiente">Siguiente →</button><button id="full">⛶</button></div>
+<div class="progress" id="progress"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');document.getElementById('progress').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===slides.length-1?'Volver al inicio ↺':'Siguiente →';}
+document.getElementById('prev').onclick=()=>show(current-1);document.getElementById('next').onclick=()=>show(current===slides.length-1?0:current+1);
+document.getElementById('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}if(e.key==='Home')show(0);if(e.key==='End')show(slides.length-1);if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();});
+show(0);
+</script></body></html>
